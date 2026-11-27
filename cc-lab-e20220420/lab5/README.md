@@ -14,19 +14,25 @@ Run FastAPI and Vite on EC2. Connect the API to Aurora MySQL, RDS MySQL, DynamoD
 
 ![Running EC2 instance](images/02-ec2-running.png)
 
-![Private S3 media bucket](images/03-s3-media-bucket.png)
+![Private S3 media bucket](images/03-s3-bucket.png)
 
-![RDS MySQL instance and private endpoint](images/04-rds-mysql.png)
+![RDS MySQL instance and private endpoint](images/04-rds-sql.png)
 
-![Available Aurora writer and reader endpoints](images/05-aurora-endpoints.png)
+![Available Aurora writer and reader endpoints](images/05-aurora-cluster.png)
 
 ![Active DynamoDB posts table and String partition key](images/06-dynamodb-table.png)
 
 ![FastAPI and Vite startup in two terminal panes](images/07-app-start.png)
 
-![Published post with its image in Vite](images/08-app-post.png)
+![Published post with its image in Vite](images/08-app-browser.png)
 
-![Matching DynamoDB post item](images/09-post-item.png)
+The browser capture shows the working app through the SSH tunnel at `127.0.0.1:5173`. The course portal asks for the EC2 public IP. The security group and S3 screenshots show the restricted SSH rule and private bucket used in this run. FastAPI and Vite were started separately.
+
+![Final infrastructure collage assembled from the original AWS Console captures](images/09-final-infrastructure.png)
+
+The feed capture above shows the sample post. A separate signup or login screenshot was not saved before the lab was cleaned up.
+
+![Supplemental evidence: matching DynamoDB post item](images/09-post-item.png)
 
 ## AWS configuration
 
