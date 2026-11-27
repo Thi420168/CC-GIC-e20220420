@@ -30,7 +30,7 @@ The browser capture shows the working app through the SSH tunnel at `127.0.0.1:5
 
 ![Final infrastructure collage assembled from the original AWS Console captures](images/09-final-infrastructure.png)
 
-The feed capture above shows the sample post. A separate signup or login screenshot was not saved before the lab was cleaned up.
+![Original Lab 5 sign-in page and sample post](images/10-signup-post.png)
 
 ![Supplemental evidence: matching DynamoDB post item](images/09-post-item.png)
 
