@@ -49,31 +49,27 @@ I used my own SSH client through Windows PowerShell with my `.pem` private key.
 
 ## Part 1.2 — EC2 Web Solution (Challenge)
 
-_This part will be completed after finishing the EC2 Challenge._
+I launched `lab1-ec2-challenge` in `us-east-1` using Amazon Linux 2023, a `t2.micro` instance, and a 10 GiB gp3 root volume. I reused the existing Learner Lab key pair. The instance had a public IPv4 address.
 
-### Launch configuration
+![Launch configuration](images/06-challenge-launch.png)
 
-Screenshot: `06-challenge-launch.png`
+The dedicated security group allowed SSH only from my IP address and HTTP on port 80 for the challenge page.
 
-### Security group
+![Challenge security group](images/07-challenge-security-group.png)
 
-Screenshot: `07-challenge-security-group.png`
+I verified that the instance was running and recorded its public IP, `18.234.219.205`, for the browser test.
 
-### Running instance
+![Running challenge instance](images/08-challenge-instance.png)
 
-Screenshot: `08-challenge-instance.png`
+I connected over SSH, installed and started Apache, and wrote the challenge message to `/var/www/html/index.html`.
 
-### Commands on the instance
+![Apache installation and page setup commands](images/09-challenge-terminal.png)
 
-Screenshot: `09-challenge-terminal.png`
+The public IP loaded **Welcome to the EC2 Challenge** over HTTP.
 
-The installation commands will be added after completing the challenge.
+![Challenge page loaded by public IP](images/10-challenge-browser.png)
 
-### Browser test
-
-Screenshot: `10-challenge-browser.png`
-
----
+After testing, I terminated the challenge instance and verified that its root volume and dedicated security group were deleted.
 
 ## Questions
 
