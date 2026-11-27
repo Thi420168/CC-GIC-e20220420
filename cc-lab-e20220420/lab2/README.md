@@ -211,7 +211,7 @@ New instance ID:
 
 After the replacement, the target group had two registered and healthy instances again.
 
-![Target Group After Replacement](images/14-target-replaced.png)
+
 
 ### Browser Test After Recovery
 
@@ -225,7 +225,19 @@ The website still displayed:
 
 This test showed that Auto Scaling could replace a terminated instance and restore the desired capacity.
 
-Note: The failure test was performed by terminating an EC2 instance, not by stopping the Apache service.
+### Apache failure retest
+
+I repeated the failure test on November 27, 2026 with a temporary Application Load Balancer and Auto Scaling group in two Availability Zones. Both instances were healthy before the test. I connected to instance `i-0043a00a46d2b0fd7` over SSH and ran `sudo systemctl stop httpd.service`. The service reported `inactive`.
+
+![Apache stopped on the test instance](images/12-stop-httpd.png)
+
+The load balancer marked that instance **Unhealthy** because its HTTP health checks failed. The other target stayed **Healthy**, and an HTTP request to the load balancer still returned the page.
+
+![One unhealthy target after Apache stopped](images/13-target-unhealthy.png)
+
+The failed target moved to **Draining**. Auto Scaling launched `i-0990e925285d29eef`, and the new target passed its health checks. The screenshot shows the two healthy targets while the old instance was still draining.
+
+![Healthy replacement from the Apache failure test](images/14-target-replaced.png)
 
 ---
 
@@ -273,7 +285,7 @@ After completing the lab, I started cleaning up the AWS resources.
 
 ![Load Balancer Deleted](extra-evidence/17-load-balancer-deleted.png)
 
-The remaining AWS resources will be checked and cleaned up during Lab 3.
+For the November 27 retest, I verified that AWS removed the Auto Scaling group, its EC2 instances and tracked root volumes, the load balancer and listener, the target group, the launch template, and both temporary security groups.
 
 ---
 

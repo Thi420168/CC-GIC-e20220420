@@ -3,23 +3,10 @@ Student ID: e20220420
 Repository: CC-GIC-e20220420
 
 MAIN IMAGES (images/):
-01 through 11 and 14 use the exact filenames requested in lab2-instruction.md.
-All images are authentic screenshots provided in the conversation and were only renamed/copied.
-
-IMPORTANT INCOMPLETE ITEMS FROM TEACHER'S INSTRUCTIONS:
-12-stop-httpd.png — NOT AVAILABLE. The instructor requested an EC2 Instance Connect
-terminal screenshot after `sudo systemctl stop httpd.service`. Instead, an EC2
-instance was terminated from the console during the failure test.
-13-target-unhealthy.png — NOT AVAILABLE. No submitted screenshot shows a target
-explicitly Unhealthy or Draining from stopping Apache.
-
-Alternative, genuine failure-recovery evidence is in extra-evidence/:
-12-ec2-instance-termination.png
-13-asg-automatic-instance-replacement.png
-15-browser-after-replacement.png
-
-14-target-replaced.png shows the new instance registered and two targets healthy,
-although the visible health column is offscreen/cropped in the original capture.
+01 through 14 use the course portal filenames. Screenshots 12 through 14 show
+the actual Apache stop command, the failed health checks, and the healthy
+replacement from the November 27 retest. Earlier instance termination and
+replacement evidence is retained in extra-evidence/ with its original labels.
 
 A few requested screenshots display only part of the configuration:
 06-load-balancer-details.png shows the security group; see extra-evidence/
@@ -28,9 +15,5 @@ A few requested screenshots display only part of the configuration:
 07a-launch-template-security-group.png and 07b-launch-template-user-data-script.png.
 09-asg-details.png shows capacities/template; see extra-evidence/
 09a-auto-scaling-target-group-attachment.png for target-group association.
-
-Before submission, create lab2/README.md and reference the available proof images.
-Do not claim Task 5 application stop-httpd was performed: it was not shown.
-AWS cleanup of all resources has not been fully verified.
 
 No .pem/private key files included.
