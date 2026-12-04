@@ -56,4 +56,4 @@ The health check uses `/api/health` because that path returns HTTP 200 when the 
 
 ## Clean-Up Confirmation
 
-- [ ] Midterm AWS cleanup is pending the exam bell and approval.
+- [x] After the exam bell and approval, I verified that the three EC2 instances terminated and that the load balancer, both target groups, both custom security groups, internet gateway, two subnets, custom route table, and VPC were removed.
