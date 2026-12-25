@@ -111,4 +111,24 @@ An AI tool suggested checking the Docker Desktop proxy settings when Kubernetes 
 - [ ] No EC2 instance is running.
 - [ ] Local application deleted and the Docker Desktop cluster stopped.
 
-*AWS cleanup is pending approval. The local Docker Desktop environment was outside the scope of this cleanup.*
+## Live Game Results
+
+- Team: 5
+- Room: 20
+- Application: Campus Tickets v2
+- Live tests: 7/7 passed (100%)
+- AWS console screenshots: 4/4 completed
+
+All tests passed successfully, including load balancing, self-healing, scaling, rolling updates, node draining, and cleanup.
+
+## AWS Cleanup
+
+All Kubernetes AWS resources were successfully deleted:
+
+- Kubernetes Deployment and Service
+- AWS Load Balancer
+- EKS Node Group
+- EKS Cluster
+- ECR Repository
+
+The existing bootstrap EC2 instance was also stopped. No EC2 instances were running in us-east-1 after verification.
