@@ -29,28 +29,36 @@ Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own reposito
 
 # Part 2 — Amazon EKS
 
-*Not completed yet. I will add the AWS screenshots and results after finishing Part 2.*
-
 ## 5. EKS cluster
+
+`tickets-eks` reached **Active** in US East (N. Virginia), `us-east-1`, on Kubernetes 1.37 with Standard support. I disabled EKS Auto Mode and used the default VPC with subnets in `us-east-1a` and `us-east-1b`.
 
 ![tickets-eks, Active](images/05-eks-cluster.png)
 
 ## 6. Image in ECR
 
+I built the Linux AMD64 image from `app/` in AWS CloudShell and pushed it to the private ECR repository `tickets-web` in `us-east-1`. ECR returned tag `v2` and digest `sha256:a0bd751d6dcf99bc36325551ba1c98908a03cb2b55bf1a28e68aec8287546f92`.
+
 ![ECR repository tickets-web with the image v2](images/06-ecr-image.png)
 
 ## 7. Nodes
+
+The managed group `tickets-nodes` was **Active** with two On-Demand `t3.medium` workers. Minimum, desired, and maximum size were all two. Kubernetes reported both workers **Ready**, one in each Availability Zone.
 
 ![Two nodes, Ready](images/07-eks-nodes.png)
 
 ## 8. Application on AWS
 
-- **Web address:** Not available yet (Part 2 not completed).
-- **Tested by:** Not tested on AWS yet.
+- **Web address used for testing:** <http://a7b490e962dc44adb8d4b68706f9aa59-419154710.us-east-1.elb.amazonaws.com:8080>
+- **Tested by:** OUN RITHI's lab session on December 25, 2026. Chrome showed **Campus Tickets v2**, student ID **e20220420**, and a pod running on an EKS worker. CloudShell also got a successful response from `/whoami` with `v2` and `e20220420`.
+
+For EKS I replaced `tickets-web:v2` with `399156894977.dkr.ecr.us-east-1.amazonaws.com/tickets-web:v2` when applying `k8s/deployment.yaml` from CloudShell. The pre-provisioned node IAM role had permission to pull the private image. I applied `k8s/service.yaml` as written. Its `LoadBalancer` Service provisioned an internet-facing AWS Classic Load Balancer on TCP port 8080 and forwarded traffic to port 80 in the pods. The checked-in files still support the Docker Desktop deployment from Part 1.
 
 ![The load balancer with the DNS name of my web address](images/08-load-balancer.png)
 
 ## 9. High availability
+
+Before the drain, one app pod ran on `ip-172-31-24-77.ec2.internal` and two ran on `ip-172-31-33-67.ec2.internal`. I drained the first worker with `kubectl drain --ignore-daemonsets --delete-emptydir-data`. The Deployment replaced the evicted pod, and all three app pods were Ready on the second worker. The public `/whoami` endpoint returned 38 successful responses and zero failures in the test window, including 26 successful responses during the drain and recovery. I uncordoned the drained worker and verified both workers were Ready again.
 
 ![The pods before and after the node was drained](images/09-node-drain.png)
 
@@ -79,7 +87,7 @@ Copy this template to `cc-lab-YOUR_ID/kubernetes/README.md` in your own reposito
 
 4. **`service.yaml` is the same file in both parts. What did it create on your computer, and what did it create on AWS?**
 
-   On my computer, the `LoadBalancer` Service made the application available at `http://localhost:8080` through Docker Desktop. On AWS EKS, the same Service is expected to create an AWS load balancer with a public address. I have not tested the AWS part yet.
+   On my computer, Docker Desktop exposed the `LoadBalancer` Service at `http://localhost:8080`. On EKS, the same Service provisioned an internet-facing AWS Classic Load Balancer. I verified the application at its public DNS name on port 8080.
 
 5. **Compare EKS with the ECS service on Fargate from Lab 9. Name one thing you had to manage in this lab that Fargate managed for you, and one advantage of using Kubernetes.**
 
@@ -103,4 +111,4 @@ An AI tool suggested checking the Docker Desktop proxy settings when Kubernetes 
 - [ ] No EC2 instance is running.
 - [ ] Local application deleted and the Docker Desktop cluster stopped.
 
-*Cleanup is not marked complete because the local application is still running and Part 2 has not been done.*
+*AWS cleanup is pending approval. The local Docker Desktop environment was outside the scope of this cleanup.*
